@@ -1,5 +1,7 @@
 # finance-dashboard
 
+![finance-dashboard](docs/banner.png)
+
 [![CI](https://github.com/sterkmaxim-lab/finance-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/sterkmaxim-lab/finance-dashboard/actions/workflows/ci.yml)
 
 Interactive Streamlit dashboard to compare the performance of stocks.
