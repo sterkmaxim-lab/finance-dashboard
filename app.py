@@ -3,6 +3,8 @@ import pandas as pd
 import streamlit as st
 import yfinance as yf
 
+from stats import key_figures, rebase
+
 st.set_page_config(page_title="Finance Dashboard", layout="wide")
 st.title("Finance Dashboard")
 
@@ -21,18 +23,11 @@ if tickers:
     if prices.empty:
         st.warning("No data found.")
     else:
-        rebased = prices / prices.iloc[0] * 100
         st.subheader("Performance (rebased to 100)")
-        st.line_chart(rebased)
+        st.line_chart(rebase(prices))
 
-        rets = prices.pct_change().dropna(how="all")
-        stats = pd.DataFrame(
-            {
-                "Total return": prices.iloc[-1] / prices.iloc[0] - 1,
-                "Annual volatility": rets.std() * (252 ** 0.5),
-                "Max drawdown": (prices / prices.cummax() - 1).min(),
-            }
-        )
+        stats = key_figures(prices)
         st.subheader("Key figures")
         st.dataframe(stats.style.format("{:.2%}"))
+        st.download_button("Download key figures as CSV", stats.to_csv().encode("utf-8"), "key_figures.csv", "text/csv")
 st.caption("Educational project. Not investment advice.")
